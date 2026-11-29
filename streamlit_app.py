@@ -788,7 +788,7 @@ st.html("""
 
     <b>DAY & NIGHT CLASSIFIER</b><br>
 
-    Image Classification · HOG Feature Extraction · Deep Learning
+    Image Classification using Machine Learning<br>
 
     <br><br>
 
