@@ -31,6 +31,7 @@ SCALER_PATH = BASE_DIR / "scaler.pkl"
 
 st.markdown("""
 <style>
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 .stApp {
@@ -49,7 +50,10 @@ st.markdown("""
     background: transparent;
 }
 
-/* HERO */
+
+/* =====================================================
+   HERO
+===================================================== */
 
 .hero {
     position: relative;
@@ -75,6 +79,7 @@ st.markdown("""
     box-shadow: 0 15px 40px rgba(16, 49, 96, .15);
 }
 
+
 /* MOON */
 
 .hero::before {
@@ -92,6 +97,7 @@ st.markdown("""
         0 0 0 48px rgba(255,255,255,.04);
 }
 
+
 /* SUN */
 
 .hero::after {
@@ -106,6 +112,7 @@ st.markdown("""
 
     box-shadow: 0 0 45px rgba(255, 237, 85, .3);
 }
+
 
 /* DECORATIONS */
 
@@ -136,6 +143,9 @@ st.markdown("""
     z-index: 2;
 }
 
+
+/* OCEAN */
+
 .hero-ocean {
     position: absolute;
     height: 100px;
@@ -161,6 +171,9 @@ st.markdown("""
 
     z-index: 3;
 }
+
+
+/* HERO CONTENT */
 
 .hero-content {
     position: absolute;
@@ -198,7 +211,10 @@ st.markdown("""
     max-width: 370px;
 }
 
-/* SECTION */
+
+/* =====================================================
+   SECTION
+===================================================== */
 
 .section-title {
     font-family: 'Space Grotesk', sans-serif;
@@ -214,7 +230,10 @@ st.markdown("""
     margin-bottom: 18px;
 }
 
-/* CARDS */
+
+/* =====================================================
+   CARDS
+===================================================== */
 
 .info-card {
     background: linear-gradient(135deg, #e4f1ff, #ffffff);
@@ -246,7 +265,10 @@ st.markdown("""
     color: #10213b;
 }
 
-/* STREAMLIT BUTTON */
+
+/* =====================================================
+   STREAMLIT BUTTON
+===================================================== */
 
 div.stButton > button {
     border: none;
@@ -271,7 +293,10 @@ div.stButton > button:hover {
     transform: translateY(-2px);
 }
 
-/* FILE UPLOADER */
+
+/* =====================================================
+   FILE UPLOADER
+===================================================== */
 
 [data-testid="stFileUploader"] {
     background: #f7faff;
@@ -280,11 +305,48 @@ div.stButton > button:hover {
     padding: 12px;
 }
 
+/* TULISAN PILIH GAMBAR MENJADI HITAM */
+
+[data-testid="stFileUploader"] label,
+[data-testid="stFileUploader"] label p {
+    color: #000000 !important;
+}
+
+/* TOMBOL UPLOAD */
+
+[data-testid="stFileUploaderDropzone"] button {
+    background: #1769e8 !important;
+    border: none !important;
+    border-radius: 8px !important;
+}
+
+/* TULISAN TOMBOL UPLOAD MENJADI PUTIH */
+
+[data-testid="stFileUploaderDropzone"] button,
+[data-testid="stFileUploaderDropzone"] button span,
+[data-testid="stFileUploaderDropzone"] button p {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* HOVER TOMBOL UPLOAD */
+
+[data-testid="stFileUploaderDropzone"] button:hover {
+    background: #0d55c5 !important;
+    color: #ffffff !important;
+}
+
+
+/* IMAGE */
+
 [data-testid="stImage"] img {
     border-radius: 16px;
 }
 
-/* FOOTER */
+
+/* =====================================================
+   FOOTER
+===================================================== */
 
 .footer {
     text-align: center;
@@ -293,7 +355,10 @@ div.stButton > button:hover {
     padding-top: 35px;
 }
 
-/* MOBILE */
+
+/* =====================================================
+   RESPONSIVE MOBILE
+===================================================== */
 
 @media(max-width: 700px) {
 
@@ -324,7 +389,12 @@ div.stButton > button:hover {
     .hero-ocean {
         height: 75px;
     }
+
+    .result-title {
+        font-size: 28px;
+    }
 }
+
 </style>
 """, unsafe_allow_html=True)
 
