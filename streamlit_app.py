@@ -8,8 +8,9 @@ import pickle
 from skimage.feature import hog
 from pathlib import Path
 
+
 # =====================================================
-# PAGE CONFIGURATION
+# 1. PAGE CONFIGURATION
 # =====================================================
 
 st.set_page_config(
@@ -25,7 +26,7 @@ SCALER_PATH = BASE_DIR / "scaler.pkl"
 
 
 # =====================================================
-# CUSTOM CSS
+# 2. CUSTOM CSS
 # =====================================================
 
 st.markdown("""
@@ -48,13 +49,14 @@ st.markdown("""
     background: transparent;
 }
 
-/* HERO ILLUSTRATION */
+/* HERO */
 
 .hero {
     position: relative;
     height: 390px;
     overflow: hidden;
     border-radius: 28px;
+
     background:
         radial-gradient(circle at 8% 12%, white 0 2px, transparent 3px),
         radial-gradient(circle at 20% 20%, white 0 2px, transparent 3px),
@@ -62,18 +64,21 @@ st.markdown("""
         radial-gradient(circle at 12% 45%, white 0 2px, transparent 3px),
         radial-gradient(circle at 38% 30%, white 0 2px, transparent 3px),
         radial-gradient(circle at 45% 15%, white 0 2px, transparent 3px),
-        linear-gradient(132deg,
+        linear-gradient(
+            132deg,
             #06152d 0%,
             #06152d 48%,
             #b7dcf9 48.3%,
-            #d8edff 100%);
+            #d8edff 100%
+        );
+
     box-shadow: 0 15px 40px rgba(16, 49, 96, .15);
 }
 
 /* MOON */
 
 .hero::before {
-    content: " ";
+    content: "";
     position: absolute;
     width: 155px;
     height: 155px;
@@ -81,6 +86,7 @@ st.markdown("""
     background: #d9d9d9;
     top: 65px;
     left: 36%;
+
     box-shadow:
         0 0 0 24px rgba(255,255,255,.07),
         0 0 0 48px rgba(255,255,255,.04);
@@ -89,7 +95,7 @@ st.markdown("""
 /* SUN */
 
 .hero::after {
-    content: " ";
+    content: "";
     position: absolute;
     width: 150px;
     height: 150px;
@@ -97,10 +103,11 @@ st.markdown("""
     background: #edff19;
     top: 95px;
     right: 9%;
+
     box-shadow: 0 0 45px rgba(255, 237, 85, .3);
 }
 
-/* DECORATIVE ELEMENTS */
+/* DECORATIONS */
 
 .night-stars {
     position: absolute;
@@ -108,7 +115,7 @@ st.markdown("""
     left: 7%;
     font-size: 18px;
     letter-spacing: 22px;
-    color: #fff;
+    color: white;
     z-index: 2;
 }
 
@@ -117,7 +124,7 @@ st.markdown("""
     top: 100px;
     left: 10%;
     font-size: 38px;
-    color: #fff;
+    color: white;
     z-index: 2;
 }
 
@@ -135,6 +142,7 @@ st.markdown("""
     bottom: 0;
     left: 0;
     width: 100%;
+
     background:
         repeating-linear-gradient(
             170deg,
@@ -143,12 +151,14 @@ st.markdown("""
             #237ef2 14px,
             #237ef2 27px
         );
+
     clip-path: polygon(
         0 25%, 10% 15%, 20% 28%, 30% 12%,
         40% 26%, 50% 10%, 60% 25%,
         70% 13%, 80% 28%, 90% 12%,
         100% 25%, 100% 100%, 0 100%
     );
+
     z-index: 3;
 }
 
@@ -204,15 +214,7 @@ st.markdown("""
     margin-bottom: 18px;
 }
 
-/* PANELS */
-
-.panel {
-    background: white;
-    border: 1px solid #dce8f7;
-    border-radius: 20px;
-    padding: 22px;
-    box-shadow: 0 8px 25px rgba(25, 69, 125, .06);
-}
+/* CARDS */
 
 .info-card {
     background: linear-gradient(135deg, #e4f1ff, #ffffff);
@@ -220,6 +222,7 @@ st.markdown("""
     padding: 17px;
     border-radius: 16px;
     margin-top: 15px;
+    color: #17345b;
 }
 
 .result-day {
@@ -243,13 +246,22 @@ st.markdown("""
     color: #10213b;
 }
 
+/* STREAMLIT BUTTON */
+
 div.stButton > button {
     border: none;
     border-radius: 13px;
     min-height: 49px;
-    background: linear-gradient(90deg, #1769e8, #3988ff);
+
+    background: linear-gradient(
+        90deg,
+        #1769e8,
+        #3988ff
+    );
+
     color: white;
     font-weight: 800;
+
     box-shadow: 0 7px 18px rgba(23,105,232,.2);
 }
 
@@ -258,6 +270,8 @@ div.stButton > button:hover {
     border: none;
     transform: translateY(-2px);
 }
+
+/* FILE UPLOADER */
 
 [data-testid="stFileUploader"] {
     background: #f7faff;
@@ -270,6 +284,8 @@ div.stButton > button:hover {
     border-radius: 16px;
 }
 
+/* FOOTER */
+
 .footer {
     text-align: center;
     color: #8292a8;
@@ -277,7 +293,10 @@ div.stButton > button:hover {
     padding-top: 35px;
 }
 
+/* MOBILE */
+
 @media(max-width: 700px) {
+
     .hero {
         height: 420px;
     }
@@ -305,27 +324,27 @@ div.stButton > button:hover {
     .hero-ocean {
         height: 75px;
     }
-
-    .panel {
-        padding: 16px;
-    }
 }
 </style>
 """, unsafe_allow_html=True)
 
 
 # =====================================================
-# LOAD MODEL
+# 3. LOAD MODEL AND SCALER
 # =====================================================
 
 @st.cache_resource(show_spinner="Memuat model klasifikasi...")
 def load_model_and_scaler():
 
     if not MODEL_PATH.exists():
-        raise FileNotFoundError("day_night_model.h5 tidak ditemukan.")
+        raise FileNotFoundError(
+            "day_night_model.h5 tidak ditemukan."
+        )
 
     if not SCALER_PATH.exists():
-        raise FileNotFoundError("scaler.pkl tidak ditemukan.")
+        raise FileNotFoundError(
+            "scaler.pkl tidak ditemukan."
+        )
 
     model = tf.keras.models.load_model(
         MODEL_PATH,
@@ -339,18 +358,30 @@ def load_model_and_scaler():
 
 
 # =====================================================
-# IMAGE PREPROCESSING
+# 4. IMAGE PREPROCESSING
 # =====================================================
 
 def preprocess_image(image_bytes):
 
-    image_array = np.frombuffer(image_bytes, np.uint8)
-    image = cv2.imdecode(image_array, cv2.IMREAD_COLOR)
+    image_array = np.frombuffer(
+        image_bytes,
+        np.uint8
+    )
+
+    image = cv2.imdecode(
+        image_array,
+        cv2.IMREAD_COLOR
+    )
 
     if image is None:
-        raise ValueError("Gambar tidak dapat dibaca.")
+        raise ValueError(
+            "Gambar tidak dapat dibaca."
+        )
 
-    image = cv2.resize(image, (256, 256))
+    image = cv2.resize(
+        image,
+        (256, 256)
+    )
 
     gray = cv2.cvtColor(
         image,
@@ -369,17 +400,26 @@ def preprocess_image(image_bytes):
 
 
 # =====================================================
-# HERO SECTION
+# 5. HERO SECTION
 # =====================================================
 
-st.markdown("""
+st.html("""
 <div class="hero">
 
-    <div class="night-stars">✦ · ✧ · ✦ · ✧</div>
-    <div class="night-cloud">☁</div>
-    <div class="day-cloud">☁</div>
+    <div class="night-stars">
+        ✦ · ✧ · ✦ · ✧
+    </div>
+
+    <div class="night-cloud">
+        ☁
+    </div>
+
+    <div class="day-cloud">
+        ☁
+    </div>
 
     <div class="hero-content">
+
         <span class="hero-label">
             MACHINE LEARNING PROJECT
         </span>
@@ -394,16 +434,17 @@ st.markdown("""
             teknologi Image Classification.
             Unggah gambar dan biarkan AI melakukan analisis.
         </p>
+
     </div>
 
     <div class="hero-ocean"></div>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 # =====================================================
-# UPLOAD SECTION
+# 6. UPLOAD SECTION
 # =====================================================
 
 st.write("")
@@ -418,45 +459,63 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-left, right = st.columns([1, 1], gap="large")
+left, right = st.columns(
+    [1, 1],
+    gap="large"
+)
+
+
+# =====================================================
+# 7. UPLOAD PANEL
+# =====================================================
 
 with left:
 
-    st.markdown('<div class="panel">', unsafe_allow_html=True)
+    with st.container(border=True):
 
-    st.markdown("### 📤 Upload Image")
+        st.markdown("### 📤 Upload Image")
 
-    uploaded_file = st.file_uploader(
-        "Pilih gambar dari perangkat",
-        type=["jpg", "jpeg", "png"]
-    )
+        uploaded_file = st.file_uploader(
+            "Pilih gambar dari perangkat",
+            type=["jpg", "jpeg", "png"],
+            help="Format gambar yang didukung: JPG, JPEG, PNG."
+        )
 
-    st.caption(
-        "Format JPG, JPEG, atau PNG. "
-        "Gunakan gambar dengan objek yang terlihat jelas."
-    )
+        st.caption(
+            "Gunakan gambar dengan objek yang terlihat jelas."
+        )
 
-    classify_clicked = st.button(
-        "✨ Analyze Image",
-        type="primary",
-        use_container_width=True,
-        disabled=uploaded_file is None
-    )
+        classify_clicked = st.button(
+            "✨ Analyze Image",
+            type="primary",
+            use_container_width=True,
+            disabled=uploaded_file is None
+        )
 
-    st.markdown('</div>', unsafe_allow_html=True)
-
-    st.markdown("""
+    st.html("""
     <div class="info-card">
-        <b>💡 Cara menggunakan aplikasi</b>
-        <p style="font-size:13px; color:#61758e; margin-bottom:0;">
-        1. Pilih gambar dari perangkat.<br>
-        2. Periksa preview gambar.<br>
-        3. Klik Analyze Image.<br>
-        4. Lihat hasil klasifikasi AI.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
 
+        <b>💡 Cara menggunakan aplikasi</b>
+
+        <p style="
+            font-size:13px;
+            color:#61758e;
+            margin-bottom:0;
+            line-height:1.9;
+        ">
+            1. Pilih gambar dari perangkat.<br>
+            2. Periksa preview gambar.<br>
+            3. Klik Analyze Image.<br>
+            4. Lihat hasil klasifikasi AI.
+        </p>
+
+    </div>
+    """)
+
+
+# =====================================================
+# 8. IMAGE PREVIEW
+# =====================================================
 
 with right:
 
@@ -472,39 +531,53 @@ with right:
 
     else:
 
-        st.markdown("""
-        <div class="panel"
-             style="height:270px; display:flex;
-             flex-direction:column; align-items:center;
-             justify-content:center; text-align:center;">
+        with st.container(border=True):
 
-            <div style="font-size:55px;">🌄</div>
+            st.html("""
+            <div style="
+                min-height:230px;
+                display:flex;
+                flex-direction:column;
+                align-items:center;
+                justify-content:center;
+                text-align:center;
+            ">
 
-            <div style="font-size:17px;
-                        font-weight:800;
-                        color:#17345b;">
-                No Image Selected
+                <div style="font-size:55px;">
+                    🌄
+                </div>
+
+                <div style="
+                    font-size:17px;
+                    font-weight:800;
+                    color:#17345b;
+                ">
+                    No Image Selected
+                </div>
+
+                <div style="
+                    font-size:13px;
+                    color:#8292a8;
+                    margin-top:8px;
+                ">
+                    Your image preview will appear here.
+                </div>
+
             </div>
-
-            <div style="font-size:13px;
-                        color:#8292a8;
-                        margin-top:8px;">
-                Your image preview will appear here.
-            </div>
-
-        </div>
-        """, unsafe_allow_html=True)
+            """)
 
 
 # =====================================================
-# PREDICTION SECTION
+# 9. PREDICTION SECTION
 # =====================================================
 
 if classify_clicked and uploaded_file is not None:
 
     try:
 
-        with st.spinner("AI sedang menganalisis gambar..."):
+        with st.spinner(
+            "AI sedang menganalisis gambar..."
+        ):
 
             model, scaler = load_model_and_scaler()
 
@@ -512,7 +585,9 @@ if classify_clicked and uploaded_file is not None:
                 uploaded_file.getvalue()
             )
 
-            scaled_features = scaler.transform(features)
+            scaled_features = scaler.transform(
+                features
+            )
 
             prediction = model.predict(
                 scaled_features,
@@ -524,49 +599,68 @@ if classify_clicked and uploaded_file is not None:
             )
 
         if not np.isfinite(score) or not 0 <= score <= 1:
-            raise ValueError("Output model tidak valid.")
+
+            raise ValueError(
+                "Output model tidak valid."
+            )
 
         is_day = score > 0.5
 
         if is_day:
+
             label = "DAY"
             emoji = "☀️"
-            description = "Gambar terdeteksi sebagai suasana siang hari."
+
+            description = (
+                "Gambar terdeteksi sebagai suasana siang hari."
+            )
+
             result_class = "result-day"
             confidence = score
+
         else:
+
             label = "NIGHT"
             emoji = "🌙"
-            description = "Gambar terdeteksi sebagai suasana malam hari."
+
+            description = (
+                "Gambar terdeteksi sebagai suasana malam hari."
+            )
+
             result_class = "result-night"
             confidence = 1 - score
 
         st.write("")
 
-        st.markdown("## 📊 Classification Result")
-
         st.markdown(
-            f"""
-            <div class="{result_class}">
-                <div style="font-size:12px;
-                            font-weight:800;
-                            letter-spacing:2px;
-                            color:#71829b;">
-                    PREDICTION RESULT
-                </div>
-
-                <div class="result-title">
-                    {emoji} {label}
-                </div>
-
-                <div style="font-size:14px;
-                            color:#53657e;">
-                    {description}
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
+            "## 📊 Classification Result"
         )
+
+        st.html(f"""
+        <div class="{result_class}">
+
+            <div style="
+                font-size:12px;
+                font-weight:800;
+                letter-spacing:2px;
+                color:#71829b;
+            ">
+                PREDICTION RESULT
+            </div>
+
+            <div class="result-title">
+                {emoji} {label}
+            </div>
+
+            <div style="
+                font-size:14px;
+                color:#53657e;
+            ">
+                {description}
+            </div>
+
+        </div>
+        """)
 
         col1, col2 = st.columns(2)
 
@@ -597,14 +691,19 @@ if classify_clicked and uploaded_file is not None:
 
 
 # =====================================================
-# FOOTER
+# 10. FOOTER
 # =====================================================
 
-st.markdown("""
+st.html("""
 <div class="footer">
+
     <b>DAY & NIGHT CLASSIFIER</b><br>
+
     Image Classification · HOG Feature Extraction · Deep Learning
+
     <br><br>
+
     © 2026 Machine Learning Project
+
 </div>
-""", unsafe_allow_html=True)
+""")
