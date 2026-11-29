@@ -395,6 +395,25 @@ div.stButton > button:hover {
     }
 }
 
+/* METRIC TEXT COLOR - BLACK */
+
+/* Judul metric */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p {
+    color: #000000 !important;
+}
+
+/* Nilai metric */
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] div {
+    color: #000000 !important;
+}
+
+/* Teks tambahan metric */
+[data-testid="stMetricDelta"] {
+    color: #000000 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
